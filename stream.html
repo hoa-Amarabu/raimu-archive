@@ -143,71 +143,57 @@ searchToggle.addEventListener("click", () => {
     <div class="content-grid" id="stream-list">
     </div>
 <script>
+// STREAMの動画一覧
 const streamItems = [
   {
     url: "https://www.youtube.com/watch?v=5PTD_BNTB2I",
     title: "配信アーカイブ",
-    thumbnail: "https://i.ytimg.com/vi/5PTD_BNTB2I/hqdefault.jpg"
+    thumbnail: "https://i.ytimg.com/vi/5PTD_BNTB2I/hqdefault.jpg",
+    category: ["歌枠"]
   }
 ];
 
 const container = document.getElementById("stream-list");
+const searchInput = document.getElementById("streamSearch");
+const filterPanel = document.getElementById("filterPanel");
+const filterArrow = document.getElementById("filterArrow");
+const searchToggle = document.getElementById("searchToggle");
 
-streamItems.forEach(item => {
-  const card = document.createElement("a");
-  card.className = "content-card";
-  card.href = item.url;
-  card.target = "_blank";
-  card.rel = "noopener noreferrer";
-
-  card.innerHTML = `
-    <img src="${item.thumbnail}" alt="${item.title}">
-    <div class="card-title">${item.title}</div>
-  `;
-
-  container.appendChild(card);
+// 絞り込み欄を開く
+searchToggle.addEventListener("click", () => {
+  filterPanel.classList.add("open");
+  filterArrow.textContent = "▲";
 });
 
-// STREAM検索機能
-const searchInput = document.getElementById("streamSearch");
+// 外側をクリックすると閉じる
+document.addEventListener("click", (event) => {
+  if (!searchToggle.contains(event.target) &&
+      !filterPanel.contains(event.target)) {
+    filterPanel.classList.remove("open");
+    filterArrow.textContent = "▼";
+  }
+});
 
-searchInput.addEventListener("input", () => {
-  const keyword = searchInput.value.toLowerCase();
-
-  container.innerHTML = "";
-
-  streamItems
-    .filter(item => item.title.toLowerCase().includes(keyword))
-    .forEach(item => {
-      const card = document.createElement("a");
-      card.className = "content-card";
-      card.href = item.url;
-      card.target = "_blank";
-      card.rel = "noopener noreferrer";
-
-      card.innerHTML = `
-        <img src="${item.thumbnail}" alt="${item.title}">
-        <div class="card-title">${item.title}</div>
-      `;
-
-      container.appendChild(card);
-    });
-});  
-
-// STREAM絞り込み機能
-let currentFilter = "all";
-
+// 動画一覧を表示
 function renderStreams() {
   const keyword = searchInput.value.toLowerCase();
+
+  const selectedFilters = Array.from(
+    document.querySelectorAll(".stream-filter:checked")
+  ).map(input => input.value);
 
   container.innerHTML = "";
 
   streamItems
     .filter(item => {
-      const matchesKeyword = item.title.toLowerCase().includes(keyword);
+      const matchesKeyword =
+        item.title.toLowerCase().includes(keyword);
+
       const matchesFilter =
-        currentFilter === "all" ||
-        (item.category && item.category.includes(currentFilter));
+        selectedFilters.length === 0 ||
+        selectedFilters.some(filter =>
+          item.category.includes(filter)
+        );
 
       return matchesKeyword && matchesFilter;
     })
@@ -217,20 +203,25 @@ function renderStreams() {
       card.href = item.url;
       card.target = "_blank";
       card.rel = "noopener noreferrer";
+
       card.innerHTML = `
         <img src="${item.thumbnail}" alt="${item.title}">
         <div class="card-title">${item.title}</div>
       `;
+
       container.appendChild(card);
     });
 }
 
-document.querySelectorAll(".filter-button").forEach(button => {
-  button.addEventListener("click", () => {
-    currentFilter = button.dataset.filter;
-    renderStreams();
-  });
-});  
+// 検索とチェックボックスの変更を反映
+searchInput.addEventListener("input", renderStreams);
+
+document.querySelectorAll(".stream-filter").forEach(input => {
+  input.addEventListener("change", renderStreams);
+});
+
+// 最初の表示
+renderStreams();
   
 </script>
     
