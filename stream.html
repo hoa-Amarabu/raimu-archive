@@ -265,10 +265,15 @@ function renderStreams() {
       card.target = "_blank";
       card.rel = "noopener noreferrer";
 
-      card.innerHTML = `
+      
+card.innerHTML = `
   <img src="${item.thumbnail}" alt="${item.title}">
-  <div class="card-title">${item.title}</div>
+  <div class="card-title">
+    <div>${item.title}</div>
+    <small>${item.date}</small>
+  </div>
 `;
+
 
       container.appendChild(card);
     });
