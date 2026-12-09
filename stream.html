@@ -99,18 +99,33 @@
     <h1>STREAM</h1>
 
     <div class="search-area">
-      <input
-        type="text"
-        id="streamSearch"
-        placeholder="配信を検索..."
-      >
-    </div>
+  <div class="search-toggle" id="searchToggle">
+    <input
+      type="text"
+      id="streamSearch"
+      placeholder="配信を検索..."
+    >
+    <span id="filterArrow">▼</span>
+  </div>
 
-<div class="filter-area">
-  <button class="filter-button" data-filter="all">ALL</button>
-  <button class="filter-button" data-filter="歌枠">歌枠</button>
-  <button class="filter-button" data-filter="雑談">雑談</button>
-  <button class="filter-button" data-filter="ゲーム">ゲーム</button>
+  <div class="filter-panel" id="filterPanel">
+    <p>絞り込み</p>
+
+    <label>
+      <input type="checkbox" class="stream-filter" value="歌枠">
+      歌枠
+    </label>
+
+    <label>
+      <input type="checkbox" class="stream-filter" value="雑談">
+      雑談
+    </label>
+
+    <label>
+      <input type="checkbox" class="stream-filter" value="ゲーム">
+      ゲーム
+    </label>
+  </div>
 </div>
     
     <div class="content-grid" id="stream-list">
