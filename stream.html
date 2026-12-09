@@ -108,6 +108,33 @@
 
     <div class="content-grid" id="stream-list">
     </div>
+<script>
+const streamItems = [
+  {
+    url: "https://www.youtube.com/watch?v=5PTD_BNTB2I",
+    title: "配信アーカイブ",
+    thumbnail: "https://i.ytimg.com/vi/5PTD_BNTB2I/hqdefault.jpg"
+  }
+];
+
+const container = document.getElementById("stream-list");
+
+streamItems.forEach(item => {
+  const card = document.createElement("a");
+  card.className = "content-card";
+  card.href = item.url;
+  card.target = "_blank";
+  card.rel = "noopener noreferrer";
+
+  card.innerHTML = `
+    <img src="${item.thumbnail}" alt="${item.title}">
+    <div class="card-title">${item.title}</div>
+  `;
+
+  container.appendChild(card);
+});
+</script>
+    
   </main>
 
 </body>
