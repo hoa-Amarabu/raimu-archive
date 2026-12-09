@@ -248,7 +248,7 @@ function renderStreams() {
     .forEach(item => {
       const card = document.createElement("a");
       card.className = "content-card";
-      card.href = item.url;
+      card.href = item.url + "&t=0";
       card.target = "_blank";
       card.rel = "noopener noreferrer";
 
