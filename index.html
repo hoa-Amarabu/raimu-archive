@@ -539,11 +539,18 @@ setInterval(() => {
 
   image.style.opacity = 0;
 
-  setTimeout(() => {
-    heroIndex = (heroIndex + 1) % heroImages.length;
-    image.src = heroImages[heroIndex];
-    image.style.opacity = 1;
-  }, 1000);
+ 
+setTimeout(() => {
+  heroIndex = (heroIndex + 1) % heroImages.length;
+
+  image.src = heroImages[heroIndex].src;
+
+  const credit = document.getElementById("artistCredit");
+  credit.textContent = heroImages[heroIndex].id;
+  credit.href = heroImages[heroIndex].x;
+
+  image.style.opacity = 1;
+}, 1000);
 
 }, 10000);
   
