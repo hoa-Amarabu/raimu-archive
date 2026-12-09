@@ -66,20 +66,24 @@ button {
 .top-right { top: -8px; right: -5px; }
 .bottom-left { bottom: -8px; left: -5px; }
 
+
 header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 10;
-  height: 76px;
+  height: 60px;
   padding: 0 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(11,11,11,.96);
-  border-bottom: 1px solid #35302a;
+  background: rgba(20, 35, 42, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: none;
 }
+
 
 .logo {
   color: var(--gold);
