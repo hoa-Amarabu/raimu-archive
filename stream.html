@@ -165,16 +165,20 @@ const filterPanel = document.getElementById("filterPanel");
 const filterArrow = document.getElementById("filterArrow");
 const searchToggle = document.getElementById("searchToggle");
 
-// 絞り込み欄を開く
+// 絞り込み欄の開閉
 searchToggle.addEventListener("click", () => {
-  filterPanel.classList.add("open");
-  filterArrow.textContent = "▲";
+  filterPanel.classList.toggle("open");
+
+  filterArrow.textContent =
+    filterPanel.classList.contains("open") ? "▲" : "▼";
 });
 
 // 外側をクリックすると閉じる
 document.addEventListener("click", (event) => {
-  if (!searchToggle.contains(event.target) &&
-      !filterPanel.contains(event.target)) {
+  if (
+    !searchToggle.contains(event.target) &&
+    !filterPanel.contains(event.target)
+  ) {
     filterPanel.classList.remove("open");
     filterArrow.textContent = "▼";
   }
