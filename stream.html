@@ -203,14 +203,14 @@ const filterArrow = document.getElementById("filterArrow");
 const streamItems = [
   {
     url: "https://www.youtube.com/watch?v=5PTD_BNTB2I&t=0",
-    title: "配信アーカイブ",
+    title: "【初配信】初めましてやけど”NGなし”で何でも答えたるで～！！しゃべろうや！！【天來 らいむ/ブラフラ】",
     thumbnail: "https://i.ytimg.com/vi/5PTD_BNTB2I/hqdefault.jpg",
     category: ["歌枠"],
     date: "2026-12-09"
   },
   {
     url: "https://www.youtube.com/watch?v=DafaEYO08-8&t=0",
-    title: "配信アーカイブ ②",
+    title: "【リベンジ】マシュマロ100個大食いした後に"生歌解禁"するで！！【天來 らいむ/ブラフラ】",
     thumbnail: "https://i.ytimg.com/vi/DafaEYO08-8/hqdefault.jpg",
     category: ["歌枠"],
     date: "2026-12-08"
@@ -266,9 +266,9 @@ function renderStreams() {
       card.rel = "noopener noreferrer";
 
       card.innerHTML = `
-        <img src="${item.thumbnail}" alt="${item.title}">
-        <div class="card-title">${item.title}</div>
-      `;
+  <img src="${item.thumbnail}" alt="${item.title}">
+  <div class="card-title">${item.title}</div>
+`;
 
       container.appendChild(card);
     });
