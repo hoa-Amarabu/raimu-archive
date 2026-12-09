@@ -1,1 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STREAM | Raimu Archive</title>
 
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #111;
+      color: #eee;
+      font-family: sans-serif;
+    }
+
+    header {
+      padding: 20px 24px;
+      border-bottom: 1px solid #51472c;
+      color: #E2C96B;
+      font-size: 20px;
+      letter-spacing: 3px;
+    }
+
+    main {
+      width: calc(100% - 48px);
+      max-width: 1250px;
+      margin: 50px auto;
+    }
+
+    h1 {
+      color: #E2C96B;
+      font-family: 'Kaisei Tokumin', serif;
+      font-size: 28px;
+      letter-spacing: 4px;
+      border-bottom: 1px solid #51472c;
+      padding-bottom: 14px;
+    }
+
+    .search-area {
+      margin: 25px 0;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      background: #1b1b1b;
+      border: 1px solid #51472c;
+      color: white;
+      font-size: 14px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .content-card {
+      display: block;
+      background: #1b1b1b;
+      border: 1px solid #292929;
+      overflow: hidden;
+      color: white;
+      text-decoration: none;
+    }
+
+    .content-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-title {
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .content-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    RAIMU ARCHIVE
+  </header>
+
+  <main>
+    <h1>STREAM</h1>
+
+    <div class="search-area">
+      <input
+        type="text"
+        id="streamSearch"
+        placeholder="配信を検索..."
+      >
+    </div>
+
+    <div class="content-grid" id="stream-list">
+    </div>
+  </main>
+
+</body>
+</html>
