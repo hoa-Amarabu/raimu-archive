@@ -6,6 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RAIMU ARCHIVE</title>
 
+  @media (max-width: 600px) {
+  .content-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
 <style>
 :root {
   --black: #0b0b0b;
@@ -898,12 +903,6 @@ firstCredit.href = heroImages[0].x;
 
 </body>
 </html>
-
-@media (max-width: 600px) {
-  .content-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
 
   .content-card .card-title {
     padding: 8px;
