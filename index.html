@@ -267,7 +267,47 @@ main {
   letter-spacing: 2px;
   font-size: 12px;
 }
+.subsection-title {
+  margin: 28px 0 14px;
+  color: #E2C96B;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
 
+.timeline {
+  position: relative;
+  margin: 30px 0;
+  padding-left: 28px;
+  border-left: 1px solid #E2C96B;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 28px 18px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  background: #E2C96B;
+  border-radius: 50%;
+}
+
+.timeline-year {
+  color: #E2C96B;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.timeline-title {
+  margin-top: 6px;
+  color: var(--text);
+  font-size: 14px;
+}
 /* メニュー */
 
 .menu-overlay,
