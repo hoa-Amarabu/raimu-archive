@@ -236,6 +236,7 @@ filterButton.addEventListener("click", () => {
 
 // 動画一覧を表示
 function renderStreams() {
+  streamItems.sort((a, b) => new Date(b.date) - new Date(a.date));
   const keyword = searchInput.value.toLowerCase();
 
   const selectedFilters = Array.from(
