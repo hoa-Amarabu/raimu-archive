@@ -425,16 +425,22 @@ main {
 }
 
 .profile-visual {
+  width: 100%;
   min-height: 350px;
-  background: linear-gradient(145deg, #29251d, #101010);
+  background: #101010;
   border: 1px solid #51472c;
   display: flex;
   justify-content: center;
   align-items: center;
-  color: var(--gray);
-  letter-spacing: 2px;
+  overflow: hidden;
 }
 
+.profile-visual img {
+  display: block;
+  width: 100%;
+  max-height: 550px;
+  object-fit: contain;
+}
 .profile-info h2 {
   color: var(--gold);
   letter-spacing: 4px;
