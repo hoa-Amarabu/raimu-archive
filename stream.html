@@ -92,11 +92,17 @@ const searchToggle = document.getElementById("searchToggle");
 const filterPanel = document.getElementById("filterPanel");
 const filterArrow = document.getElementById("filterArrow");
 
-searchToggle.addEventListener("click", () => {
-  filterPanel.classList.toggle("open");
-  filterArrow.textContent =
-    filterPanel.classList.contains("open") ? "▲" : "▼";
-});
+.filter-panel {
+  display: none;
+  background: #1b1b1b;
+  border: 1px solid #51472c;
+  padding: 16px;
+  margin-top: 8px;
+}
+
+.filter-panel.open {
+  display: block;
+}
   
   </style>
 </head>
