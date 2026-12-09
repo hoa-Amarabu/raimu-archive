@@ -209,6 +209,65 @@ filterButton.addEventListener("click", () => {
       ? "絞り込み ▲"
       : "絞り込み ▼";
 });
+// MOVIEを表示する
+function renderMovies() {
+  const keyword = searchInput.value.toLowerCase();
+
+  const selectedFilters = Array.from(
+    document.querySelectorAll(".movie-filter:checked")
+  ).map(input => input.value);
+
+  soloContainer.innerHTML = "";
+  groupContainer.innerHTML = "";
+
+  const sortedMovies = [...movieItems].sort(
+    (a, b) => new Date(b.date) - new Date(a.date)
+  );
+
+  sortedMovies.forEach(item => {
+    const matchesKeyword =
+      item.title.toLowerCase().includes(keyword);
+
+    const matchesFilter =
+      selectedFilters.length === 0 ||
+      selectedFilters.some(filter =>
+        item.category.includes(filter)
+      );
+
+    if (!matchesKeyword || !matchesFilter) return;
+
+    const card = document.createElement("a");
+    card.className = "content-card";
+    card.href = item.url;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+
+    card.innerHTML = `
+      <img src="${item.thumbnail}" alt="${item.title}">
+      <div class="card-title">
+        <div>${item.title}</div>
+        <small class="card-date">${item.date}</small>
+      </div>
+    `;
+
+    if (item.type === "SOLO") {
+      soloContainer.appendChild(card);
+    } else {
+      groupContainer.appendChild(card);
+    }
+  });
+}
+
+// 検索・絞り込みの変更を反映
+searchInput.addEventListener("input", renderMovies);
+
+document.querySelectorAll(".movie-filter").forEach(input => {
+  input.addEventListener("change", renderMovies);
+});
+
+// 最初の表示
+renderMovies();
+    
 </script>
 </body>
 </html>
