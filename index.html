@@ -477,6 +477,31 @@ function showPage(page) {
     alert(page + "ページは次の制作段階で追加します。");
   }
 }
+
+const heroImages = [
+  "images/illustration_001.jpg",
+  "images/illustration_002.png",
+  "images/illustration_003.jpg",
+  "images/illustration_004.jpg",
+  "images/illustration_005.jpg",
+  "images/illustration_006.jpg"
+];
+
+let heroIndex = 0;
+
+setInterval(() => {
+  const image = document.getElementById("heroImage");
+
+  image.style.opacity = 0;
+
+  setTimeout(() => {
+    heroIndex = (heroIndex + 1) % heroImages.length;
+    image.src = heroImages[heroIndex];
+    image.style.opacity = 1;
+  }, 1000);
+
+}, 5000);
+  
 </script>
 
 </body>
