@@ -195,6 +195,7 @@ const filterArrow = document.getElementById("filterArrow");
     <div class="content-grid" id="stream-list">
     </div>
 
+
 <script>
 // STREAMの動画一覧
 const streamItems = [
@@ -209,27 +210,16 @@ const streamItems = [
 const container = document.getElementById("stream-list");
 const searchInput = document.getElementById("streamSearch");
 const filterPanel = document.getElementById("filterPanel");
-const filterArrow = document.getElementById("filterArrow");
-const searchToggle = document.getElementById("searchToggle");
+const filterButton = document.getElementById("filterButton");
 
-// 絞り込み欄の開閉
-searchToggle.addEventListener("click", (event) => {
-  event.stopPropagation();
+// 絞り込みボタンの開閉
+filterButton.addEventListener("click", () => {
   filterPanel.classList.toggle("open");
 
-  filterArrow.textContent =
-    filterPanel.classList.contains("open") ? "▲" : "▼";
-});
-
-// 外側をクリックすると閉じる
-document.addEventListener("click", (event) => {
-  if (
-    !searchToggle.contains(event.target) &&
-    !filterPanel.contains(event.target)
-  ) {
-    filterPanel.classList.remove("open");
-    filterArrow.textContent = "▼";
-  }
+  filterButton.textContent =
+    filterPanel.classList.contains("open")
+      ? "絞り込み ▲"
+      : "絞り込み ▼";
 });
 
 // 動画一覧を表示
@@ -271,7 +261,7 @@ function renderStreams() {
     });
 }
 
-// 検索とチェックボックスの変更
+// 検索とチェックボックスの変更を反映
 searchInput.addEventListener("input", renderStreams);
 
 document.querySelectorAll(".stream-filter").forEach(input => {
@@ -281,6 +271,7 @@ document.querySelectorAll(".stream-filter").forEach(input => {
 // 最初の表示
 renderStreams();
 </script>
+
 
     
   </main>
