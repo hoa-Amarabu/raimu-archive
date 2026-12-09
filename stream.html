@@ -166,6 +166,44 @@ searchInput.addEventListener("input", () => {
       container.appendChild(card);
     });
 });  
+
+// STREAM絞り込み機能
+let currentFilter = "all";
+
+function renderStreams() {
+  const keyword = searchInput.value.toLowerCase();
+
+  container.innerHTML = "";
+
+  streamItems
+    .filter(item => {
+      const matchesKeyword = item.title.toLowerCase().includes(keyword);
+      const matchesFilter =
+        currentFilter === "all" ||
+        (item.category && item.category.includes(currentFilter));
+
+      return matchesKeyword && matchesFilter;
+    })
+    .forEach(item => {
+      const card = document.createElement("a");
+      card.className = "content-card";
+      card.href = item.url;
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+      card.innerHTML = `
+        <img src="${item.thumbnail}" alt="${item.title}">
+        <div class="card-title">${item.title}</div>
+      `;
+      container.appendChild(card);
+    });
+}
+
+document.querySelectorAll(".filter-button").forEach(button => {
+  button.addEventListener("click", () => {
+    currentFilter = button.dataset.filter;
+    renderStreams();
+  });
+});  
   
 </script>
     
