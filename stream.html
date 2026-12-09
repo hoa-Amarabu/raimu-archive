@@ -133,6 +133,33 @@ streamItems.forEach(item => {
 
   container.appendChild(card);
 });
+
+// STREAM検索機能
+const searchInput = document.getElementById("streamSearch");
+
+searchInput.addEventListener("input", () => {
+  const keyword = searchInput.value.toLowerCase();
+
+  container.innerHTML = "";
+
+  streamItems
+    .filter(item => item.title.toLowerCase().includes(keyword))
+    .forEach(item => {
+      const card = document.createElement("a");
+      card.className = "content-card";
+      card.href = item.url;
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+
+      card.innerHTML = `
+        <img src="${item.thumbnail}" alt="${item.title}">
+        <div class="card-title">${item.title}</div>
+      `;
+
+      container.appendChild(card);
+    });
+});  
+  
 </script>
     
   </main>
