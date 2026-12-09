@@ -271,12 +271,18 @@ function renderSongs() {
     thumbnail.src = item.thumbnail;
     thumbnail.alt = item.title;
 
-    const title = document.createElement("div");
-    title.className = "card-title";
-    title.textContent = item.title;
+  const title = document.createElement("div");
+title.className = "card-title";
+title.textContent = item.title;
+
+// 投稿日を表示
+const date = document.createElement("div");
+date.className = "card-date";
+date.textContent = item.date.replace(/-/g, "/");
 
     card.appendChild(thumbnail);
     card.appendChild(title);
+    card.appendChild(date);
     container.appendChild(card);
   });
 }
