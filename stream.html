@@ -228,6 +228,12 @@ document.querySelectorAll(".stream-filter").forEach(input => {
 
 // 最初の表示
 renderStreams();
+
+searchToggle.addEventListener("click", () => {
+  filterPanel.classList.toggle("open");
+  filterArrow.textContent =
+    filterPanel.classList.contains("open") ? "▲" : "▼";
+});  
   
 </script>
     
