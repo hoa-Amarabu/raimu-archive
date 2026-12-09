@@ -186,8 +186,30 @@
   </main>
 
   <script>
-    // 次のステップで動画データと表示機能を追加する
-  </script>
+// MOVIEの動画一覧
+const movieItems = [
+  // ここに動画を追加していく
+];
+
+// 動画を表示する場所
+const soloContainer = document.getElementById("solo-movie-list");
+const groupContainer = document.getElementById("group-movie-list");
+
+// 検索・絞り込み欄
+const searchInput = document.getElementById("movieSearch");
+const filterPanel = document.getElementById("filterPanel");
+const filterButton = document.getElementById("filterButton");
+
+// 絞り込みボタンの開閉
+filterButton.addEventListener("click", () => {
+  filterPanel.classList.toggle("open");
+
+  filterButton.textContent =
+    filterPanel.classList.contains("open")
+      ? "絞り込み ▲"
+      : "絞り込み ▼";
+});
+</script>
 </body>
 </html>
 
