@@ -145,7 +145,29 @@
       </button>
 
       <div class="filter-panel" id="filterPanel">
-        <p>投稿年で絞り込み</p>
+  <p>投稿タイプで絞り込み</p>
+
+  <label>
+    <input type="checkbox" class="song-filter" value="個人">
+    個人
+  </label>
+
+  <label>
+    <input type="checkbox" class="song-filter" value="グループ">
+    グループ
+  </label>
+
+  <label>
+    <input type="checkbox" class="song-filter" value="その他">
+    その他
+  </label>
+
+  <p>投稿年で絞り込み</p>
+
+  <select id="yearFilter">
+    <option value="">すべての年</option>
+  </select>
+</div>
 
         <select id="yearFilter">
           <option value="">すべての年</option>
