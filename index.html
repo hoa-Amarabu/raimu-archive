@@ -586,38 +586,6 @@ main {
   </div>
 </div>
 
-// STREAMの動画一覧
-const streamItems = [
-  {
-    url: "https://www.youtube.com/watch?v=5PTD_BNTB2I",
-    title: "配信アーカイブ",
-    thumbnail: "https://i.ytimg.com/vi/5PTD_BNTB2I/hqdefault.jpg"
-  }
-];
-
-// STREAMを画面に表示
-const streamContainer = document.getElementById("top-stream");
-
-streamItems.forEach(item => {
-  const card = document.createElement("a");
-  card.className = "content-card";
-  card.href = item.url;
-  card.target = "_blank";
-  card.rel = "noopener noreferrer";
-
-  const thumbnail = document.createElement("img");
-  thumbnail.src = item.thumbnail;
-  thumbnail.alt = item.title;
-
-  const title = document.createElement("div");
-  title.className = "card-title";
-  title.textContent = item.title;
-
-  card.appendChild(thumbnail);
-  card.appendChild(title);
-  streamContainer.appendChild(card);
-});
-  
 <script>
 function openMenu() {
   document.getElementById("menuOverlay").classList.add("open");
@@ -650,7 +618,38 @@ function showPage(page) {
   }
 }
 
+// STREAMの動画一覧
+const streamItems = [
+  {
+    url: "https://www.youtube.com/watch?v=5PTD_BNTB2I",
+    title: "配信アーカイブ",
+    thumbnail: "https://i.ytimg.com/vi/5PTD_BNTB2I/hqdefault.jpg"
+  }
+];
 
+// STREAMを画面に表示
+const streamContainer = document.getElementById("top-stream");
+
+streamItems.forEach(item => {
+  const card = document.createElement("a");
+  card.className = "content-card";
+  card.href = item.url;
+  card.target = "_blank";
+  card.rel = "noopener noreferrer";
+
+  const thumbnail = document.createElement("img");
+  thumbnail.src = item.thumbnail;
+  thumbnail.alt = item.title;
+
+  const title = document.createElement("div");
+  title.className = "card-title";
+  title.textContent = item.title;
+
+  card.appendChild(thumbnail);
+  card.appendChild(title);
+  streamContainer.appendChild(card);
+});
+  
 const heroImages = [
   {
   src: "images/illustration_001.jpg",
