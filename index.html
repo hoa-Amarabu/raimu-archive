@@ -948,6 +948,42 @@ firstCredit.href = heroImages[0].x;
 
 </script>
 
+  <script>
+const topGoodsItems = [
+  {
+    title: "デフォルメ缶バッジ",
+    image: "https://store.voising-official.com/images/101/3d3/9d767707d5f9d0f8680da34c3a75b-01.png",
+    url: "https://store.voising-official.com/s/ve/item/detail/SSZS-66572"
+  },
+  {
+    title: "缶バッジ",
+    image: "https://store.voising-official.com/images/101/8d2/c524b14ad7cc98022b65ed2e83fb2-01.png",
+    url: "https://store.voising-official.com/s/ve/item/detail/SSZS-66566"
+  },
+  {
+    title: "アクリルスタンド",
+    image: "https://store.voising-official.com/images/101/545/a210d4f7c3b726ee5cab5b5369f38-01.png",
+    url: "https://store.voising-official.com/s/ve/item/detail/SSZS-66554"
+  },
+  {
+    title: "アクリルキーホルダー",
+    image: "https://store.voising-official.com/images/101/e45/90612d155ffd077cfc4696241bc88-01.png",
+    url: "https://store.voising-official.com/s/ve/item/detail/SSZS-66560"
+  }
+];
+
+const goodsTrack = document.getElementById("top-goods");
+
+if (goodsTrack) {
+  const goodsHTML = topGoodsItems.map(item => `
+    <a href="${item.url}" target="_blank" rel="noopener noreferrer">
+      <img src="${item.image}" alt="${item.title}">
+    </a>
+  `).join("");
+
+  goodsTrack.innerHTML = goodsHTML + goodsHTML;
+}
+</script>
 </body>
 </html>
 
