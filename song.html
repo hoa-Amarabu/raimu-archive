@@ -190,8 +190,90 @@
   </main>
 
   <script>
-    // 次のステップで楽曲データと表示機能を追加する
-  </script>
+// SONGの楽曲データ
+const songItems = [
+  // ここに楽曲データを追加していくよ
+];
+
+const container = document.getElementById("song-list");
+const searchInput = document.getElementById("songSearch");
+const filterButton = document.getElementById("filterButton");
+const filterPanel = document.getElementById("filterPanel");
+const yearFilter = document.getElementById("yearFilter");
+
+// 絞り込みパネルの開閉
+filterButton.addEventListener("click", () => {
+  filterPanel.classList.toggle("open");
+});
+
+// 投稿年を自動で追加
+const years = [...new Set(
+  songItems
+    .filter(item => item.date)
+    .map(item => item.date.slice(0, 4))
+)].sort((a, b) => b - a);
+
+years.forEach(year => {
+  const option = document.createElement("option");
+  option.value = year;
+  option.textContent = year + "年";
+  yearFilter.appendChild(option);
+});
+
+// 楽曲を表示
+function renderSongs() {
+  container.innerHTML = "";
+
+  const keyword = searchInput.value.toLowerCase();
+  const selectedCategories = [...document.querySelectorAll(".song-filter:checked")]
+    .map(input => input.value);
+  const selectedYear = yearFilter.value;
+
+  const filteredSongs = songItems
+    .filter(item => {
+      const matchesKeyword = item.title.toLowerCase().includes(keyword);
+      const matchesCategory =
+        selectedCategories.length === 0 ||
+        selectedCategories.includes(item.category);
+      const matchesYear =
+        selectedYear === "" ||
+        item.date.startsWith(selectedYear);
+
+      return matchesKeyword && matchesCategory && matchesYear;
+    })
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+  filteredSongs.forEach(item => {
+    const card = document.createElement("a");
+    card.className = "content-card";
+    card.href = item.url;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+
+    const thumbnail = document.createElement("img");
+    thumbnail.src = item.thumbnail;
+    thumbnail.alt = item.title;
+
+    const title = document.createElement("div");
+    title.className = "card-title";
+    title.textContent = item.title;
+
+    card.appendChild(thumbnail);
+    card.appendChild(title);
+    container.appendChild(card);
+  });
+}
+
+// 検索・絞り込みの反映
+searchInput.addEventListener("input", renderSongs);
+yearFilter.addEventListener("change", renderSongs);
+
+document.querySelectorAll(".song-filter").forEach(input => {
+  input.addEventListener("change", renderSongs);
+});
+
+renderSongs();
+</script>
 </body>
 </html>
 
