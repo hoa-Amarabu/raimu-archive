@@ -251,6 +251,7 @@ function renderSongs() {
     .map(input => input.value);
   const selectedYear = yearFilter.value;
 const sortOrder = sortSelect.value;
+  
   const filteredSongs = songItems
     .filter(item => {
       const matchesKeyword = item.title.toLowerCase().includes(keyword);
