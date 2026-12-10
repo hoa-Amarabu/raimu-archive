@@ -917,6 +917,7 @@ songItems
   .sort((a, b) => new Date(b.date) - new Date(a.date))
   .slice(0, 3)
   .forEach(item => {
+    // 以下は今のコードのまま
     const card = document.createElement("a");
     card.className = "content-card";
     card.href = item.url;
