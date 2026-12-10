@@ -283,12 +283,12 @@ function renderStreams() {
 
   streamItems
     .slice()
-    .sort((a, b) => {
-      if (sortOrder === "old") {
-        return new Date(a.date) - new Date(b.date);
-      }
-      return new Date(b.date) - new Date(a.date);
-    })
+   .sort((a, b) => {
+  if (sortOrder === "new") {
+    return new Date(a.date) - new Date(b.date);
+  }
+  return new Date(b.date) - new Date(a.date);
+})
     .filter(item => {
       const matchesKeyword =
         item.title.toLowerCase().includes(keyword);
