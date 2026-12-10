@@ -907,6 +907,54 @@ topMovieItems
     card.appendChild(title);
     movieContainer.appendChild(card);
   });  
+
+// TOPのSONGを最新3曲表示
+const topSongItems = [
+  {
+    url: "https://youtu.be/6ZR80Rc8eLY",
+    title: "【初投稿】ケセラセラ / 天來らいむ 【cover】",
+    thumbnail: "https://i.ytimg.com/vi/6ZR80Rc8eLY/hqdefault.jpg",
+    date: "2025-11-24"
+  },
+  {
+    url: "https://youtu.be/oekQJ0g0QrY",
+    title: "【心を込めて】逆夢 / 天來らいむ 【cover】",
+    thumbnail: "https://i.ytimg.com/vi/oekQJ0g0QrY/hqdefault.jpg",
+    date: "2025-12-24"
+  },
+  {
+    url: "https://youtu.be/4AgjY5eT-Dw",
+    title: "【狂気で】キュートなカノジョ / 天來らいむ 【cover】",
+    thumbnail: "https://i.ytimg.com/vi/4AgjY5eT-Dw/hqdefault.jpg",
+    date: "2026-01-18"
+  }
+];
+
+const songContainer = document.getElementById("top-song");
+
+topSongItems
+  .slice()
+  .sort((a, b) => new Date(b.date) - new Date(a.date))
+  .slice(0, 3)
+  .forEach(item => {
+    const card = document.createElement("a");
+    card.className = "content-card";
+    card.href = item.url;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+
+    const thumbnail = document.createElement("img");
+    thumbnail.src = item.thumbnail;
+    thumbnail.alt = item.title;
+
+    const title = document.createElement("div");
+    title.className = "card-title";
+    title.textContent = item.title;
+
+    card.appendChild(thumbnail);
+    card.appendChild(title);
+    songContainer.appendChild(card);
+  });
   
 const heroImages = [
   {
