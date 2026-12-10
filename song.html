@@ -250,7 +250,7 @@ function renderSongs() {
   const selectedCategories = [...document.querySelectorAll(".song-filter:checked")]
     .map(input => input.value);
   const selectedYear = yearFilter.value;
-
+const sortOrder = sortSelect.value;
   const filteredSongs = songItems
     .filter(item => {
       const matchesKeyword = item.title.toLowerCase().includes(keyword);
@@ -263,7 +263,12 @@ function renderSongs() {
 
       return matchesKeyword && matchesCategory && matchesYear;
     })
-    .sort((a, b) => new Date(b.date) - new Date(a.date));
+    .sort((a, b) => new Date(b.date) - new Da.sort((a, b) => {
+  if (sortOrder === "new") {
+    return new Date(b.date) - new Date(b.date);
+  }
+  return new Date(a.date) - new Date(a.date);
+});te(a.date));
 
   filteredSongs.forEach(item => {
     const card = document.createElement("a");
