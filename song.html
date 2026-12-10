@@ -300,6 +300,7 @@ date.textContent = item.date.replace(/-/g, "/");
 // 検索・絞り込みの反映
 searchInput.addEventListener("input", renderSongs);
 yearFilter.addEventListener("change", renderSongs);
+sortSelect.addEventListener("change", renderSongs);  
 
 document.querySelectorAll(".song-filter").forEach(input => {
   input.addEventListener("change", renderSongs);
