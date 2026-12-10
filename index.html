@@ -909,10 +909,10 @@ topMovieItems
   });  
 
 <script src="songs.js"></script>
-  
+
 const songContainer = document.getElementById("top-song");
 
-topSongItems
+songItems
   .slice()
   .sort((a, b) => new Date(b.date) - new Date(a.date))
   .slice(0, 3)
