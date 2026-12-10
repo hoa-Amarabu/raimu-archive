@@ -196,12 +196,12 @@ select option {
   <p>投稿年で絞り込み</p>
 
   <select id="yearFilter">
+  <select id="song-sort">  
     <option value="">すべての年</option>
   </select>
 
 <p>並び順</p>
 
-<select id="song-sort">
   <option value="new">新しい順</option>
   <option value="old">古い順</option>
 </select>
@@ -263,13 +263,12 @@ const sortOrder = sortSelect.value;
 
       return matchesKeyword && matchesCategory && matchesYear;
     })
-    .sort((a, b) => new Date(b.date) - new Da.sort((a, b) => {
+    .sort((a, b) => {
   if (sortOrder === "new") {
-    return new Date(b.date) - new Date(b.date);
+    return new Date(b.date) - new Date(a.date);
   }
-  return new Date(a.date) - new Date(a.date);
-});te(a.date));
-
+  return new Date(a.date) - new Date(b.date);
+});
   filteredSongs.forEach(item => {
     const card = document.createElement("a");
     card.className = "content-card";
