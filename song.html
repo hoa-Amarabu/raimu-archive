@@ -249,27 +249,28 @@ function renderSongs() {
   const keyword = searchInput.value.toLowerCase();
   const selectedCategories = [...document.querySelectorAll(".song-filter:checked")]
     .map(input => input.value);
-  const selectedYear = yearFilter.value;
-const sortOrder = sortSelect.value;
   
-  const filteredSongs = songItems
-    .filter(item => {
-      const matchesKeyword = item.title.toLowerCase().includes(keyword);
-      const matchesCategory =
-        selectedCategories.length === 0 ||
-        selectedCategories.includes(item.category);
-      const matchesYear =
-        selectedYear === "" ||
-        item.date.startsWith(selectedYear);
+ const selectedYear = yearFilter.value;
+const sortOrder = sortSelect.value;
 
-      return matchesKeyword && matchesCategory && matchesYear;
-    })
-    .sort((a, b) => {
-  if (sortOrder === "new") {
-    return new Date(b.date) - new Date(a.date);
-  }
-  return new Date(a.date) - new Date(b.date);
-});
+const filteredSongs = songItems
+  .filter(item => {
+    const matchesKeyword = item.title.toLowerCase().includes(keyword);
+    const matchesCategory =
+      selectedCategories.length === 0 ||
+      selectedCategories.includes(item.category);
+    const matchesYear =
+      selectedYear === "" ||
+      item.date.startsWith(selectedYear);
+
+    return matchesKeyword && matchesCategory && matchesYear;
+  })
+  .sort((a, b) => {
+    if (sortOrder === "new") {
+      return new Date(b.date) - new Date(a.date);
+    }
+    return new Date(a.date) - new Date(b.date);
+  });
   filteredSongs.forEach(item => {
     const card = document.createElement("a");
     card.className = "content-card";
