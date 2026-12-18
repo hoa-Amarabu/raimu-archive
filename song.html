@@ -213,11 +213,14 @@ select option {
 <script src="songs.js"></script>
 <script>
 
+
 const container = document.getElementById("song-list");
 const searchInput = document.getElementById("songSearch");
 const filterButton = document.getElementById("filterButton");
 const filterPanel = document.getElementById("filterPanel");
 const yearFilter = document.getElementById("yearFilter");
+const sortSelect = document.getElementById("song-sort");
+
 
 // 絞り込みパネルの開閉
 filterButton.addEventListener("click", () => {
