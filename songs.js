@@ -19,28 +19,27 @@ const songItems = [
     thumbnail: "https://i.ytimg.com/vi/4AgjY5eT-Dw/hqdefault.jpg",
     category: "個人",
     date: "2026-01-18"
-  }
-  
-{
-  title: "lulu. / 天來らいむ【cover】",
-  date: "2026-02-27",
+  },
+  {
   url: "https://youtu.be/u6MwXQCvHC4",
+  title: "lulu. / 天來らいむ【cover】",
   thumbnail: "https://i.ytimg.com/vi/u6MwXQCvHC4/hqdefault.jpg",
-  category: "個人"
+  category: "個人",
+  date: "2026-02-27"
 },
 {
-  title: "【20人の俺と】ダーリン / 天來らいむ【cover】",
-  date: "2026-03-28",
   url: "https://youtu.be/Rsq2za_83j8",
+  title: "【20人の俺と】ダーリン / 天來らいむ 【cover】",
   thumbnail: "https://i.ytimg.com/vi/Rsq2za_83j8/hqdefault.jpg",
-  category: "個人"
+  category: "個人",
+  date: "2026-03-28"
 },
 {
-  title: "【421の日に】フォニイ / 天來らいむ【cover】",
-  date: "2026-04-21",
   url: "https://youtu.be/A6JpCkhw36w",
+  title: "【421の日に】フォニイ / 天來らいむ【cover】",
   thumbnail: "https://i.ytimg.com/vi/A6JpCkhw36w/hqdefault.jpg",
-  category: "個人"
+  category: "個人",
+  date: "2026-04-21"
 },
 
 ];
