@@ -171,29 +171,39 @@ select option {
         placeholder="楽曲を検索..."
       >
 
-      <button type="button" id="filterButton">
-        絞り込み ▼
-      </button>
+      
+<button type="button" id="filterButton">
+  絞り込み ▼
+</button>
 
-      <div class="filter-panel" id="filterPanel">
+<div class="filter-panel" id="filterPanel">
   <p>投稿タイプで絞り込み</p>
 
   <label>
-    <input type="checkbox" class="movie-filter" value="SOLO">
-    個人チャンネル
+    <input type="checkbox" class="song-filter" value="個人">
+    個人
   </label>
 
   <label>
-    <input type="checkbox" class="movie-filter" value="GROUP">
+    <input type="checkbox" class="song-filter" value="グループ">
     グループ
   </label>
-        
-<label for="movie-sort">並び順</label>
-<select id="movie-sort">
-  <option value="new">新しい順</option>
-  <option value="old">古い順</option>
-</select>
-        
+
+  <label>
+    <input type="checkbox" class="song-filter" value="その他">
+    その他
+  </label>
+
+  <p>投稿年で絞り込み</p>
+  <select id="yearFilter">
+    <option value="">すべての年</option>
+  </select>
+
+  <p>並び順</p>
+  <select id="song-sort">
+    <option value="new">新しい順</option>
+    <option value="old">古い順</option>
+  </select>
 </div>
     </div>
 
