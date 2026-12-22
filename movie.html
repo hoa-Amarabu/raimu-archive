@@ -218,14 +218,239 @@ select option {
   <script>
 // MOVIEの動画一覧
 
+
 const movieItems = [
   {
-    url: "https://youtu.be/l5Smk0Lwb_U",
-    title: "【昭和vs令和】50年前の恋愛テクニック本が現代人には理解不能すぎた【今さらですが。】",
-    thumbnail: "https://i.ytimg.com/vi/l5Smk0Lwb_U/hqdefault.jpg",
-    category: ["GROUP"],
-    type: "GROUP",
-    date: "2026-12-07"
+    url: "https://youtu.be/_nC9Kh5I8nE",
+    title: "ホラゲが漫才になる関西人www",
+    thumbnail: "https://i.ytimg.com/vi/_nC9Kh5I8nE/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-04-09"
+  },
+  {
+    url: "https://youtu.be/hU33AZycf4s",
+    title: "ホラゲに裏切られてブチギレる配信者www",
+    thumbnail: "https://i.ytimg.com/vi/hU33AZycf4s/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-04-14"
+  },
+  {
+    url: "https://youtu.be/9T072Jmtft0",
+    title: "フラグ回収が芸術的すぎる配信者www",
+    thumbnail: "https://i.ytimg.com/vi/9T072Jmtft0/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-04-18"
+  },
+  {
+    url: "https://youtu.be/4hXgfuwt8ho",
+    title: "キャラクリでトモコレ引退する配信者ｗｗｗ",
+    thumbnail: "https://i.ytimg.com/vi/4hXgfuwt8ho/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-04-30"
+  },
+  {
+    url: "https://youtu.be/-81sAXwa4dQ",
+    title: "最恐のマスコットを生み出した配信者ｗｗｗ",
+    thumbnail: "https://i.ytimg.com/vi/-81sAXwa4dQ/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-05-02"
+  },
+  {
+    url: "https://youtu.be/GjFq-V9zeUs",
+    title: "女の子が即堕ちする瞬間を目撃する配信者ｗｗｗ",
+    thumbnail: "https://i.ytimg.com/vi/GjFq-V9zeUs/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-05-16"
+  },
+  {
+    url: "https://youtu.be/6UMrG8bbJ4w",
+    title: "イ。-違法アップロードについて-",
+    thumbnail: "https://i.ytimg.com/vi/6UMrG8bbJ4w/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-06-27"
+  },
+  {
+    url: "https://youtu.be/ICygToDIw1I",
+    title: "カレー論でリスナーと大喧嘩する配信者ｗｗｗ",
+    thumbnail: "https://i.ytimg.com/vi/ICygToDIw1I/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-08-25"
+  },
+  {
+    url: "https://youtu.be/MnJpqHFuuYc",
+    title: "ちいかわハラスメントを受ける配信者ｗｗｗ",
+    thumbnail: "https://i.ytimg.com/vi/MnJpqHFuuYc/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-08-28"
+  },
+  {
+    url: "https://youtu.be/3yLNtSsltF0",
+    title: "タクシーで危機感を覚えた話",
+    thumbnail: "https://i.ytimg.com/vi/3yLNtSsltF0/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-09-01"
+  },
+  {
+    url: "https://youtu.be/gKc0eAzI9qc",
+    title: "関西人は4280円を言えないという話",
+    thumbnail: "https://i.ytimg.com/vi/gKc0eAzI9qc/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-09-04"
+  },
+  {
+    url: "https://youtu.be/OBHjHGYU1x0",
+    title: "平和って何ですか？",
+    thumbnail: "https://i.ytimg.com/vi/OBHjHGYU1x0/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-09-09"
+  },
+  {
+    url: "https://youtu.be/8Zq8y-bI_K4",
+    title: "伏線が下手すぎる男ｗｗｗ",
+    thumbnail: "https://i.ytimg.com/vi/8Zq8y-bI_K4/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-09-11"
+  },
+  {
+    url: "https://youtu.be/Ou_GU8-2jQw",
+    title: "タグ100個つけた結果",
+    thumbnail: "https://i.ytimg.com/vi/Ou_GU8-2jQw/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-09-14"
+  },
+  {
+    url: "https://youtu.be/TyvoZe9TYX8",
+    title: "カレーを知らない人",
+    thumbnail: "https://i.ytimg.com/vi/TyvoZe9TYX8/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-09-17"
+  },
+  {
+    url: "https://youtu.be/fpE6owv7L7Q",
+    title: "名言を関西弁にすると100%ダサくなる説",
+    thumbnail: "https://i.ytimg.com/vi/fpE6owv7L7Q/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-09-21"
+  },
+  {
+    url: "https://youtu.be/YjJ5Tg3f4bQ",
+    title: "配信中に老化する瞬間",
+    thumbnail: "https://i.ytimg.com/vi/YjJ5Tg3f4bQ/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-09-24"
+  },
+  {
+    url: "https://youtu.be/4YabPQulWRA",
+    title: "あまりにもセンスが無さすぎるホラゲｗｗｗ",
+    thumbnail: "https://i.ytimg.com/vi/4YabPQulWRA/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-09-25"
+  },
+  {
+    url: "https://youtu.be/tdTk5EnMubg",
+    title: "大切なご報告があります",
+    thumbnail: "https://i.ytimg.com/vi/tdTk5EnMubg/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-09-29"
+  },
+  {
+    url: "https://youtu.be/o_6oAcxCmBM",
+    title: "絶対にしてはいけない禁断の話ｗｗｗ",
+    thumbnail: "https://i.ytimg.com/vi/o_6oAcxCmBM/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-10-01"
+  },
+  {
+    url: "https://youtu.be/GD0Wbo9zTG4",
+    title: "過激すぎるホラゲに理性崩壊するアイドル",
+    thumbnail: "https://i.ytimg.com/vi/GD0Wbo9zTG4/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-10-12"
+  },
+  {
+    url: "https://youtu.be/nsx4s69qRJY",
+    title: "手のひら返しが早すぎる配信者ｗｗｗ",
+    thumbnail: "https://i.ytimg.com/vi/nsx4s69qRJY/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-10-16"
+  },
+  {
+    url: "https://youtu.be/eTU7K2ZThKc",
+    title: "ダブルデートってどうなん？",
+    thumbnail: "https://i.ytimg.com/vi/eTU7K2ZThKc/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-10-20"
+  },
+  {
+    url: "https://youtu.be/dIR5dIptUiY",
+    title: "『声で操作するゲーム』を生歌1本でクリアする歌い手",
+    thumbnail: "https://i.ytimg.com/vi/dIR5dIptUiY/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-10-24"
+  },
+  {
+    url: "https://youtu.be/tiMMDEYZOfg",
+    title: "絶対にいらなかった最後の一言",
+    thumbnail: "https://i.ytimg.com/vi/tiMMDEYZOfg/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-10-27"
+  },
+  {
+    url: "https://youtu.be/LV0oKYAbYHA",
+    title: "天才的なリクエストに笑いが止まらない",
+    thumbnail: "https://i.ytimg.com/vi/LV0oKYAbYHA/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-10-29"
+  },
+  {
+    url: "https://youtu.be/QuFe2s7ZSFY",
+    title: "妹と兄。たった80秒の感動物語。",
+    thumbnail: "https://i.ytimg.com/vi/QuFe2s7ZSFY/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-10-30"
+  },
+  {
+    url: "https://youtu.be/112YuvGsoek",
+    title: "妹の好きな人をどうしても聞き出したい兄",
+    thumbnail: "https://i.ytimg.com/vi/112YuvGsoek/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-11-02"
+  },
+  {
+    url: "https://youtu.be/eqog2w34j44",
+    title: "こんな校則があったら最高すぎる",
+    thumbnail: "https://i.ytimg.com/vi/eqog2w34j44/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-11-10"
   },
   {
     url: "https://youtu.be/xJtVQ7JU4Gc",
@@ -236,6 +461,30 @@ const movieItems = [
     date: "2026-11-30"
   },
   {
+    url: "https://youtu.be/l5Smk0Lwb_U",
+    title: "【昭和vs令和】50年前の恋愛テクニック本が現代人には理解不能すぎた【今さらですが。】",
+    thumbnail: "https://i.ytimg.com/vi/l5Smk0Lwb_U/hqdefault.jpg",
+    category: ["GROUP"],
+    type: "GROUP",
+    date: "2026-12-07"
+  },
+  {
+    url: "https://youtu.be/LN9sr6WB2Y4",
+    title: "初配信で父親と対談してみたｗｗｗ",
+    thumbnail: "https://i.ytimg.com/vi/LN9sr6WB2Y4/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-12-17"
+  },
+  {
+    url: "https://youtu.be/Z5BamWLydyA",
+    title: "父親の爆笑エピソードが多すぎるｗｗｗ",
+    thumbnail: "https://i.ytimg.com/vi/Z5BamWLydyA/hqdefault.jpg",
+    category: ["SHORTS"],
+    type: "SOLO",
+    date: "2026-12-19"
+  },
+  {
     url: "https://youtu.be/NFxsNBLAbg0",
     title: "【切り抜き】天才ツッコミを量産した5時間耐久爆笑シーン集ｗｗｗ 【Chained Together/天來 らいむ/ひづみ/らみ】",
     thumbnail: "https://i.ytimg.com/vi/NFxsNBLAbg0/hqdefault.jpg",
@@ -244,6 +493,7 @@ const movieItems = [
     date: "2026-03-12"
   }
 ];
+
 
 
 // 動画を表示する場所
