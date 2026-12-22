@@ -254,6 +254,7 @@ const groupContainer = document.getElementById("group-movie-list");
 const searchInput = document.getElementById("movieSearch");
 const filterPanel = document.getElementById("filterPanel");
 const filterButton = document.getElementById("filterButton");
+const sortSelect = document.getElementById("movie-sort");    
 
 // 絞り込みボタンの開閉
 filterButton.addEventListener("click", () => {
@@ -324,6 +325,8 @@ searchInput.addEventListener("input", renderMovies);
 document.querySelectorAll(".movie-filter").forEach(input => {
   input.addEventListener("change", renderMovies);
 });
+
+sortSelect.addEventListener("change", renderMovies);    
 
 // 最初の表示
 renderMovies();
