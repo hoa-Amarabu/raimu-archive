@@ -41,5 +41,54 @@ const songItems = [
   category: "個人",
   date: "2026-04-21"
 },
+{
+  url: "https://youtu.be/IlnlfUMrzNs",
+  title: "風と町 / 天來らいむ【cover】",
+  thumbnail: "https://i.ytimg.com/vi/IlnlfUMrzNs/hqdefault.jpg",
+  category: "個人",
+  date: "2026-05-30"
+},
+{
+  url: "https://youtu.be/HHwd-i_jXqE",
+  title: "【下心100%で】ハレンチ / 天來らいむ【cover】",
+  thumbnail: "https://i.ytimg.com/vi/HHwd-i_jXqE/hqdefault.jpg",
+  category: "個人",
+  date: "2026-06-13"
+},
+{
+  url: "https://youtu.be/MYhg1LTco-U",
+  title: "【誕生日記念】Soranji / 天來らいむ【cover】",
+  thumbnail: "https://i.ytimg.com/vi/MYhg1LTco-U/hqdefault.jpg",
+  category: "個人",
+  date: "2026-07-07"
+},
+{
+  url: "https://youtu.be/gKdVK80hxvU",
+  title: "【夏が終わる前に】夏夜のマジック / indigo la End 歌ってみた【天來らいむ/ブラフラ】",
+  thumbnail: "https://i.ytimg.com/vi/gKdVK80hxvU/hqdefault.jpg",
+  category: "個人",
+  date: "2026-08-22"
+},  
+{
+  url: "https://youtu.be/2V7CkeZHUw8",
+  title: "【男が原キーで】洗脳 / 天來らいむ【cover】",
+  thumbnail: "https://i.ytimg.com/vi/2V7CkeZHUw8/hqdefault.jpg",
+  category: "個人",
+  date: "2026-09-19"
+},
+{
+  url: "https://youtu.be/AJdIYZ1o82g",
+  title: "【Rap arrange】悪魔の踊り方 / 天來らいむ【cover】",
+  thumbnail: "https://i.ytimg.com/vi/AJdIYZ1o82g/hqdefault.jpg",
+  category: "個人",
+  date: "2026-10-23"
+},
+{
+  url: "https://youtu.be/BC_b-pJrs8U",
+  title: "Lovers / 天來らいむ【cover】",
+  thumbnail: "https://i.ytimg.com/vi/BC_b-pJrs8U/hqdefault.jpg",
+  category: "個人",
+  date: "2026-11-11"
+},  
 
 ];
