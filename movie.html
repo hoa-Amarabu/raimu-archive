@@ -228,6 +228,9 @@ select option {
 
 <h2 class="subsection-title">GROUP MOVIES</h2>
 <div class="content-grid" id="group-movie-list"></div>
+
+<h2 class="subsection-title">GROUP SHORTS</h2>
+<div class="content-grid shorts-grid" id="group-shorts-list"></div>    
   <script>
 // MOVIEの動画一覧
 
@@ -531,6 +534,7 @@ filterButton.addEventListener("click", () => {
 });
 // MOVIEを表示する
 
+
 function renderMovies() {
   const keyword = searchInput.value.toLowerCase();
 
@@ -543,7 +547,11 @@ function renderMovies() {
 
   const shortsContainer =
     document.getElementById("shorts-movie-list");
+  const groupShortsContainer =
+    document.getElementById("group-shorts-list");
+
   shortsContainer.innerHTML = "";
+  groupShortsContainer.innerHTML = "";
 
   const sortOrder = sortSelect.value;
 
@@ -581,7 +589,11 @@ function renderMovies() {
     `;
 
     if (item.category.includes("SHORTS")) {
-      shortsContainer.appendChild(card);
+      if (item.type === "GROUP") {
+        groupShortsContainer.appendChild(card);
+      } else {
+        shortsContainer.appendChild(card);
+      }
     } else if (item.type === "SOLO") {
       soloContainer.appendChild(card);
     } else {
@@ -589,6 +601,7 @@ function renderMovies() {
     }
   });
 }
+
 
 
 // 検索・絞り込みの変更を反映
