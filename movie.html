@@ -523,6 +523,7 @@ filterButton.addEventListener("click", () => {
       : "絞り込み ▼";
 });
 // MOVIEを表示する
+
 function renderMovies() {
   const keyword = searchInput.value.toLowerCase();
 
@@ -533,14 +534,18 @@ function renderMovies() {
   soloContainer.innerHTML = "";
   groupContainer.innerHTML = "";
 
- const sortOrder = sortSelect.value;
+  const shortsContainer =
+    document.getElementById("shorts-movie-list");
+  shortsContainer.innerHTML = "";
 
-const sortedMovies = [...movieItems].sort((a, b) => {
-  if (sortOrder === "new") {
-    return new Date(b.date) - new Date(a.date);
-  }
-  return new Date(a.date) - new Date(b.date);
-});
+  const sortOrder = sortSelect.value;
+
+  const sortedMovies = [...movieItems].sort((a, b) => {
+    if (sortOrder === "new") {
+      return new Date(b.date) - new Date(a.date);
+    }
+    return new Date(a.date) - new Date(b.date);
+  });
 
   sortedMovies.forEach(item => {
     const matchesKeyword =
@@ -568,13 +573,16 @@ const sortedMovies = [...movieItems].sort((a, b) => {
       </div>
     `;
 
-    if (item.type === "SOLO") {
+    if (item.category.includes("SHORTS")) {
+      shortsContainer.appendChild(card);
+    } else if (item.type === "SOLO") {
       soloContainer.appendChild(card);
     } else {
       groupContainer.appendChild(card);
     }
   });
 }
+
 
 // 検索・絞り込みの変更を反映
 searchInput.addEventListener("input", renderMovies);
